@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico do Líder — VISO Mentoria</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#f5f5f3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh}
+.app{max-width:480px;margin:0 auto;padding:1.5rem 1.25rem 4rem;background:#fff;min-height:100vh}
+.topo{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem}
+.logo{width:36px;height:36px;border-radius:50%;background:#1a3d2e;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#c9a84c;letter-spacing:.5px;flex-shrink:0}
+.topo-txt{font-size:12px;color:#6b7280}
+.topo-txt strong{display:block;font-size:14px;color:#111827;font-weight:500}
+.barra-wrap{display:flex;align-items:center;gap:8px;margin-bottom:1.75rem}
+.barra{flex:1;height:4px;background:#e5e7eb;border-radius:2px}
+.barra-fill{height:100%;background:#1a3d2e;border-radius:2px;transition:width .35s}
+.barra-num{font-size:11px;color:#9ca3af;white-space:nowrap;min-width:36px;text-align:right}
+.tela{display:none}.tela.ativa{display:block}
+.intro-destaque{background:#1a3d2e;border-radius:14px;padding:1.5rem;margin-bottom:1.25rem}
+.intro-destaque p{color:#d4e8da;font-size:14px;line-height:1.7}
+.intro-destaque strong{color:#c9a84c}
+.tag-aviso{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#92400e;background:#fef3c7;padding:3px 10px;border-radius:20px;margin-bottom:.6rem;font-weight:500;border:1px solid #f59e0b}
+.p-titulo{font-size:22px;font-weight:600;color:#111827;margin-bottom:.3rem;line-height:1.3}
+.p-sub{font-size:13px;color:#6b7280;margin-bottom:1.25rem;line-height:1.6}
+.pilar-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 10px;border-radius:20px;margin-bottom:.6rem;font-weight:600}
+.tag-L{color:#1a3d2e;background:#e8f0eb}
+.tag-C{color:#1e3a5f;background:#dbeafe}
+.tag-Co{color:#4a1d96;background:#ede9fe}
+.pergunta-num{font-size:11px;color:#9ca3af;margin-bottom:.3rem}
+.pergunta-txt{font-size:17px;font-weight:500;color:#111827;line-height:1.5;margin-bottom:1rem}
+.opcoes{display:flex;flex-direction:column;gap:8px;margin-bottom:1.5rem}
+.op{border:1px solid #e5e7eb;border-radius:10px;padding:13px 15px;font-size:14px;color:#374151;cursor:pointer;transition:all .12s;line-height:1.45;text-align:left;background:#fff;display:flex;align-items:flex-start;gap:10px;width:100%}
+.op:hover{border-color:#1a3d2e;background:#f4f8f5}
+.op.sel{border-color:#1a3d2e;background:#1a3d2e;color:#fff}
+.op-letra{width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;flex-shrink:0;opacity:.6;margin-top:1px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:.75rem}
+.btn{padding:12px 20px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;border:1px solid #d1d5db;background:#fff;color:#374151;transition:all .12s}
+.btn:hover{background:#f9fafb}
+.btn.ok{background:#1a3d2e;color:#fff;border-color:#1a3d2e}
+.btn.ok:hover{background:#14311f}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.rel-header{border-radius:14px;padding:1.5rem;margin-bottom:1rem;text-align:center}
+.rh-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:.3rem;opacity:.75}
+.rel-perfil{font-size:22px;font-weight:600;line-height:1.3;margin-bottom:.5rem}
+.rel-score-wrap{display:flex;justify-content:center;align-items:baseline;gap:4px;margin-bottom:.75rem}
+.rel-score-big{font-size:46px;font-weight:700;line-height:1}
+.rel-score-max{font-size:16px;opacity:.6}
+.rh-desc{font-size:13px;line-height:1.7;opacity:.9}
+.diag-label{font-size:11px;color:#9ca3af;text-transform:uppercase;letter-spacing:1px;margin-bottom:.6rem;margin-top:1.25rem}
+.pilar-row{display:flex;align-items:center;gap:10px;margin-bottom:.65rem}
+.pilar-nome{font-size:13px;color:#111827;width:100px;flex-shrink:0}
+.pilar-barra-wrap{flex:1;height:7px;background:#f3f4f6;border-radius:4px}
+.pilar-barra-fill{height:100%;border-radius:4px;transition:width .7s}
+.pilar-pct{font-size:13px;font-weight:600;width:36px;text-align:right;flex-shrink:0}
+.card-prob{border-radius:10px;padding:.9rem 1rem;margin-bottom:.5rem}
+.cv{background:#fef2f2;border:1px solid #fca5a5}
+.ca{background:#fffbeb;border:1px solid #fcd34d}
+.cg{background:#f0fdf4;border:1px solid #86efac}
+.pt{font-size:13px;font-weight:600;margin-bottom:.3rem}
+.px{font-size:13px;line-height:1.6;color:#6b7280}
+.cv .pt{color:#991b1b}.ca .pt{color:#92400e}.cg .pt{color:#166534}
+.frase-box{border-left:3px solid #1a3d2e;padding:.85rem 1rem;margin:1.25rem 0;border-radius:0 8px 8px 0;background:#f9fafb}
+.frase-box p{font-size:13px;color:#6b7280;line-height:1.7;font-style:italic}
+.frase-box strong{color:#111827;font-style:normal}
+.oferta{background:#1a3d2e;border-radius:14px;padding:1.5rem;margin-top:1.5rem}
+.of-badge{display:inline-block;background:#c9a84c;color:#1a3d2e;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:1px;margin-bottom:.85rem}
+.of-titulo{font-size:20px;font-weight:600;color:#fff;line-height:1.3;margin-bottom:.4rem}
+.of-sub{font-size:13px;color:#9dbda8;line-height:1.65;margin-bottom:1rem}
+.of-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:#d4e8da;margin-bottom:7px;line-height:1.45}
+.of-item::before{content:"";width:5px;height:5px;border-radius:50%;background:#c9a84c;flex-shrink:0;margin-top:5px}
+.of-preco{display:flex;align-items:baseline;gap:8px;margin:1rem 0;flex-wrap:wrap}
+.p-de{font-size:13px;color:#9dbda8;text-decoration:line-through}
+.p-por{font-size:30px;font-weight:700;color:#c9a84c}
+.p-avista{font-size:11px;color:#9dbda8}
+.btn-cta{width:100%;padding:15px;background:#c9a84c;color:#1a3d2e;border:none;border-radius:8px;font-size:16px;font-weight:700;cursor:pointer;transition:background .12s;display:block;text-align:center;text-decoration:none}
+.btn-cta:hover{background:#b8943d}
+.of-nota{font-size:11px;color:#9dbda8;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topo">
+    <div class="logo">VISO</div>
+    <div class="topo-txt">
+      <strong>Diagnóstico do líder</strong>
+      VISO Mentoria · Maicon Lenon
+    </div>
+  </div>
+  <div class="barra-wrap">
+    <div class="barra"><div class="barra-fill" id="prog" style="width:0%"></div></div>
+    <div class="barra-num" id="bnum">0 / 15</div>
+  </div>
+
+  <div class="tela ativa" id="t0">
+    <div class="tag-aviso"><i class="ti ti-alert-triangle"></i> Seja honesto — o diagnóstico só funciona assim</div>
+    <div class="p-titulo">Você lidera de verdade ou acha que lidera?</div>
+    <div class="p-sub">15 situações reais. Escolha o que você realmente faz — não o que gostaria de fazer.</div>
+    <div class="intro-destaque">
+      <p>A maioria dos donos sai deste diagnóstico surpresa. <strong>Não porque foi difícil — mas porque finalmente viram o que estavam evitando enxergar.</strong></p>
+    </div>
+    <div class="nav" style="justify-content:flex-end">
+      <button class="btn ok" onclick="ir(1)">Começar <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <div id="telas-q"></div>
+  <div class="tela" id="t-rel"><div id="rel"></div></div>
+</div>
+
+<script>
+const Q=[
+  {p:"Liderança",txt:"Um colaborador entrega resultado acima da média, mas cria conflitos constantes. Você já conversou duas vezes. O que faz agora?",ops:[
+    {t:"Dou mais uma chance — resultado é o que importa",v:-3},
+    {t:"Estabeleço critério claro de comportamento com prazo e consequência",v:3},
+    {t:"Peço para alguém da equipe mediar",v:-1},
+    {t:"Demito — clima vale mais",v:0}]},
+  {p:"Liderança",txt:"Você precisa delegar um processo importante. Como faz?",ops:[
+    {t:"Explico, mostro como fazer e acompanho de perto até pegar",v:0},
+    {t:"Dou o objetivo, o prazo e o critério de sucesso — a pessoa decide o caminho",v:3},
+    {t:"Mando mensagem explicando o que precisa ser feito",v:-2},
+    {t:"Prefiro fazer eu mesmo — fica mais rápido",v:-3}]},
+  {p:"Liderança",txt:"Sua agenda está tomada por resolver problemas que a equipe deveria resolver. O que isso indica?",ops:[
+    {t:"Que minha equipe ainda não está preparada",v:-2},
+    {t:"Que sou o gargalo do meu negócio — e preciso mudar isso",v:3},
+    {t:"Que estou passando por um período difícil, logo melhora",v:-3},
+    {t:"Que preciso contratar mais gente",v:-1}]},
+  {p:"Liderança",txt:"Você deu feedback estruturado para alguém da equipe há quanto tempo?",ops:[
+    {t:"Esta semana, com critério claro",v:3},
+    {t:"Esse mês, mas foi conversa informal",v:1},
+    {t:"Faz tempo — só dou quando algo dá errado",v:-2},
+    {t:"Não tenho esse hábito",v:-3}]},
+  {p:"Liderança",txt:"Você precisa ter uma conversa difícil com um colaborador sobre comportamento. O que faz?",ops:[
+    {t:"Marco logo — quanto antes, melhor para os dois",v:3},
+    {t:"Espero o momento certo, que nunca parece chegar",v:-2},
+    {t:"Mando mensagem para não criar tensão presencial",v:-3},
+    {t:"Peço para RH ou outro líder conduzir",v:-1}]},
+  {p:"Cultura",txt:"Você saiu por uma semana sem avisar ninguém. O que provavelmente aconteceu?",ops:[
+    {t:"Me ligaram em pelo menos 3 momentos para decidir algo",v:-3},
+    {t:"A equipe tocou, mas com mais incerteza que o normal",v:-1},
+    {t:"Funcionou — as pessoas sabem o que fazer",v:2},
+    {t:"Nunca testei isso",v:-2}]},
+  {p:"Cultura",txt:"Na sua empresa, quando alguém comete um erro, o que acontece naturalmente?",ops:[
+    {t:"A pessoa tenta esconder ou culpar outra",v:-3},
+    {t:"O assunto é tratado, mas com desconforto",v:-1},
+    {t:"O erro é analisado sem drama — o foco é corrigir",v:3},
+    {t:"Depende muito de quem errou",v:-2}]},
+  {p:"Cultura",txt:"Você tolera atrasos frequentes de um colaborador porque ele é bom no resto. O que isso ensina para a equipe?",ops:[
+    {t:"Nada — atraso é coisa menor",v:-3},
+    {t:"Que as regras valem para alguns, não para todos",v:3},
+    {t:"Que sou um líder compreensivo",v:-2},
+    {t:"Que resultado importa mais que disciplina",v:-1}]},
+  {p:"Cultura",txt:"Os valores da sua empresa existem de que forma hoje?",ops:[
+    {t:"São referência real — usados em decisões e comportamento",v:3},
+    {t:"A equipe conhece, mas no dia a dia ninguém usa",v:-1},
+    {t:"Estão na parede, mas não na prática",v:-2},
+    {t:"Ainda não foram definidos",v:-3}]},
+  {p:"Cultura",txt:"Qual afirmação é mais verdadeira sobre sua empresa?",ops:[
+    {t:"Quando estou presente, as coisas funcionam bem",v:-3},
+    {t:"Minha equipe performa bem independente da minha presença",v:3},
+    {t:"A performance depende muito de quem está na frente",v:-1},
+    {t:"Ainda estou construindo a equipe certa",v:-1}]},
+  {p:"Comunicação",txt:"Você passou uma tarefa importante. Uma semana depois, o resultado veio errado. Qual é a causa mais provável?",ops:[
+    {t:"A pessoa não prestou atenção",v:-3},
+    {t:"Não deixei claro o critério de sucesso na hora de delegar",v:3},
+    {t:"A pessoa não tem capacidade",v:-2},
+    {t:"Falta de comprometimento da equipe",v:-3}]},
+  {p:"Comunicação",txt:"Com que frequência sua equipe toma decisões sem precisar te consultar?",ops:[
+    {t:"Quase nunca — preciso estar envolvido",v:-3},
+    {t:"Nas decisões pequenas sim, nas importantes me consultam",v:1},
+    {t:"Na maioria das situações — sei os limites de cada um",v:3},
+    {t:"Não sei — nunca prestei atenção nisso",v:-2}]},
+  {p:"Comunicação",txt:"Dois membros da equipe estão em conflito há duas semanas. Você ficou sabendo hoje. O que faz?",ops:[
+    {t:"Reúno os dois e resolvo na hora",v:0},
+    {t:"Ouço cada um separadamente antes de qualquer ação",v:3},
+    {t:"Espero mais um pouco — pode resolver sozinho",v:-3},
+    {t:"Peço para eles resolverem entre si",v:-2}]},
+  {p:"Comunicação",txt:"Como sua equipe descreveria sua comunicação no dia a dia?",ops:[
+    {t:"Clara, com critério e contexto — todos sabem o que se espera",v:3},
+    {t:"Boa, mas às vezes confusa sobre prioridades",v:0},
+    {t:"Dependente do humor — varia muito",v:-3},
+    {t:"Rápida e direta, mas sem muito contexto",v:-2}]},
+  {p:"Comunicação",txt:"Você tem reunião semanal com sua equipe com pauta fixa?",ops:[
+    {t:"Sim — indicadores, prioridades, pessoas e próximos passos",v:3},
+    {t:"Sim, mas sem pauta definida — mais uma conversa geral",v:0},
+    {t:"Faço quando preciso, sem frequência fixa",v:-2},
+    {t:"Não — prefiro resolver conforme surge",v:-3}]}
+];
+
+const PERFIS=[
+  {nome:"Alerta crítico",bg:"#7f1d1d",score:"#fca5a5",textc:"#fee2e2",desc:"Os dados não mentem: sua empresa está funcionando apesar de você, não por causa de você. A liderança é reativa, a cultura é improvisada e a comunicação gera mais ruído do que direção. Isso tem um custo — em pessoas, em resultado e em tempo. Não existe versão levemente ajustada desse cenário. Precisa de mudança estrutural."},
+  {nome:"Líder operacional",bg:"#7c2d12",score:"#fdba74",textc:"#ffedd5",desc:"Você está dentro do negócio, não acima dele. A empresa gira em torno de você — e isso não é força, é fragilidade. Quando você não está, as coisas travam. Quando está, resolve o que a equipe deveria resolver. Sua comunicação gera interpretações e sua cultura é reflexo do que você tolera. Isso não vai mudar sozinho."},
+  {nome:"Líder em contradição",bg:"#713f12",score:"#fcd34d",textc:"#fef9c3",desc:"Você sabe o que precisa fazer — e isso ficou claro hoje. Mas saber e fazer são coisas diferentes. Sua empresa ainda depende de você em áreas críticas, sua comunicação tem falhas que geram retrabalho e a cultura ainda é mais intenção do que prática. Essa distância entre o que você sabe e o que aplica é exatamente o que trava o crescimento."},
+  {nome:"Líder com estrutura real",bg:"#14532d",score:"#86efac",textc:"#dcfce7",desc:"Você tem base — e é minoria. Sua equipe tem autonomia, você comunica com critério e a cultura existe além da sua presença. Mas quem opera bem raramente enxerga seus próprios pontos cegos. É exatamente por isso que os maiores saltos acontecem com olhar externo. Não espere o próximo problema para buscar isso."}
+];
+
+let respostas=new Array(Q.length).fill(null);
+
+function buildQ(){
+  const c=document.getElementById('telas-q');
+  Q.forEach((q,i)=>{
+    const d=document.createElement('div');
+    d.className='tela';d.id='tq'+(i+1);
+    const tc=q.p==='Liderança'?'tag-L':q.p==='Cultura'?'tag-C':'tag-Co';
+    const ic=q.p==='Liderança'?'ti-users':q.p==='Cultura'?'ti-building':'ti-message';
+    d.innerHTML=`<div class="pilar-tag ${tc}"><i class="ti ${ic}" style="font-size:11px"></i>${q.p}</div>
+      <div class="pergunta-num">Situação ${i+1} de ${Q.length}</div>
+      <div class="pergunta-txt">${q.txt}</div>
+      <div class="opcoes" id="ops${i}">
+        ${q.ops.map((o,oi)=>`<button class="op" id="op${i}_${oi}" onclick="sel(${i},${oi})"><span class="op-letra">${String.fromCharCode(65+oi)}</span><span>${o.t}</span></button>`).join('')}
+      </div>
+      <div class="nav">
+        <button class="btn" onclick="ir(${i})"><i class="ti ti-arrow-left"></i> Voltar</button>
+        <button class="btn ok" id="prox${i}" onclick="${i<Q.length-1?'ir('+(i+2)+')':'resultado()'}" disabled>${i<Q.length-1?'Próxima <i class="ti ti-arrow-right"></i>':'Ver diagnóstico <i class="ti ti-report-analytics"></i>'}</button>
+      </div>`;
+    c.appendChild(d);
+  });
+}
+
+function sel(qi,oi){
+  respostas[qi]=oi;
+  document.querySelectorAll('#ops'+qi+' .op').forEach(b=>b.classList.remove('sel'));
+  document.getElementById('op'+qi+'_'+oi).classList.add('sel');
+  document.getElementById('prox'+qi).disabled=false;
+}
+
+function ir(n){
+  document.querySelectorAll('.tela').forEach(t=>t.classList.remove('ativa'));
+  document.getElementById(n===0?'t0':n>Q.length?'t-rel':'tq'+n).classList.add('ativa');
+  document.getElementById('prog').style.width=Math.round(n/(Q.length+1)*100)+'%';
+  document.getElementById('bnum').textContent=(n===0?0:Math.min(n,Q.length))+' / '+Q.length;
+  window.scrollTo(0,0);
+}
+
+function resultado(){
+  let totL=0,totC=0,totCo=0,minL=0,minC=0,minCo=0,maxL=0,maxC=0,maxCo=0;
+  Q.forEach((q,i)=>{
+    const best=Math.max(...q.ops.map(o=>o.v));
+    const worst=Math.min(...q.ops.map(o=>o.v));
+    const v=respostas[i]!==null?q.ops[respostas[i]].v:worst;
+    if(q.p==='Liderança'){totL+=v;maxL+=best;minL+=worst;}
+    else if(q.p==='Cultura'){totC+=v;maxC+=best;minC+=worst;}
+    else{totCo+=v;maxCo+=best;minCo+=worst;}
+  });
+
+  const norm=(v,mn,mx)=>mn===mx?50:Math.max(0,Math.min(100,Math.round(((v-mn)/(mx-mn))*100)));
+  const pL=norm(totL,minL,maxL),pC=norm(totC,minC,maxC),pCo=norm(totCo,minCo,maxCo);
+  const media=Math.round((pL+pC+pCo)/3);
+  const cor=p=>p>=70?'#16a34a':p>=45?'#ca8a04':'#dc2626';
+  const perfil=media>=75?PERFIS[3]:media>=50?PERFIS[2]:media>=28?PERFIS[1]:PERFIS[0];
+
+  function alerta(pct,bom,med,ruim){
+    return pct>=70?{t:'cg',ti:bom[0],tx:bom[1]}:pct>=45?{t:'ca',ti:med[0],tx:med[1]}:{t:'cv',ti:ruim[0],tx:ruim[1]};
+  }
+  const aL=alerta(pL,
+    ['Liderança com critério','Você delega com responsabilidade e tem conversas difíceis quando precisa. O risco está em achar que isso já é suficiente para escalar.'],
+    ['Liderança inconsistente','Você tem os conceitos, mas a aplicação é irregular. Delega às vezes, centraliza outras. Sua equipe nunca sabe exatamente o que esperar.'],
+    ['Liderança centralizada','Você ainda é o gargalo do seu negócio. Enquanto a empresa depender de você para decidir e resolver, ela não vai crescer além do que você aguenta carregar.']);
+  const aC=alerta(pC,
+    ['Cultura presente','Sua equipe tem referência de comportamento real. Mas cultura não é projeto — é manutenção contínua. O risco é achar que já está pronto.'],
+    ['Cultura frágil','Sua empresa tem valores declarados, mas eles somem quando você não está. Cultura de verdade não precisa do dono presente para funcionar.'],
+    ['Cultura inexistente na prática','O que você tolera, você ensina. Se atrasos, fofoca ou falta de padrão existem — você permitiu. Não há cultura sem consequência e sem consistência.']);
+  const aCo=alerta(pCo,
+    ['Comunicação estruturada','Você comunica com critério e contexto. Sem reunião semanal e indicadores, até a melhor comunicação se perde com o tempo.'],
+    ['Comunicação com lacunas','Você comunica bem às vezes — mas falta consistência. Sua equipe preenche as lacunas com suposição. E suposição vira erro.'],
+    ['Comunicação que gera retrabalho','Quando o resultado vem errado, a primeira causa é a comunicação de quem delegou — não a execução de quem recebeu. Você está gerando ruído sem perceber.']);
+
+  const pilarFraco=[{n:'Liderança',v:pL},{n:'Cultura',v:pC},{n:'Comunicação',v:pCo}].sort((a,b)=>a.v-b.v)[0].n;
+  const frases=[
+    'Você respondeu com honestidade — e isso já é diferente da maioria. <strong>O problema está claro. O que falta agora é decidir se vai continuar assim ou vai fazer algo diferente.</strong>',
+    'Você terminou este diagnóstico sabendo mais do que entrou. <strong>A pergunta é: o que vai fazer com isso?</strong> Conhecimento sem ação é só mais uma coisa que você sabe e não aplica.',
+    'Você reconheceu situações do seu dia a dia nestas perguntas. <strong>Isso é o primeiro sinal honesto que você recebeu hoje.</strong> O problema não é não saber — é continuar operando como se soubesse.',
+    'Você tem base. Mas empresas que chegam ao próximo nível não fazem isso sozinhas. <strong>O que você não consegue ver de dentro é exatamente o que está te segurando.</strong>'
+  ];
+  const fi=media>=75?3:media>=50?2:media>=28?1:0;
+  const rc=a=>`<div class="card-prob ${a.t}"><div class="pt">${a.ti}</div><div class="px">${a.tx}</div></div>`;
+
+  document.getElementById('rel').innerHTML=`
+    <div class="rel-header" style="background:${perfil.bg}">
+      <div class="rh-label" style="color:${perfil.textc}">Seu diagnóstico</div>
+      <div class="rel-perfil" style="color:#fff">${perfil.nome}</div>
+      <div class="rel-score-wrap">
+        <div class="rel-score-big" style="color:${perfil.score}">${media}</div>
+        <div class="rel-score-max" style="color:${perfil.textc}">/ 100</div>
+      </div>
+      <div class="rh-desc" style="color:${perfil.textc}">${perfil.desc}</div>
+    </div>
+    <div class="diag-label">Resultado por pilar</div>
+    <div class="pilar-row"><div class="pilar-nome">Liderança</div><div class="pilar-barra-wrap"><div class="pilar-barra-fill" style="width:${pL}%;background:${cor(pL)}"></div></div><div class="pilar-pct" style="color:${cor(pL)}">${pL}%</div></div>
+    <div class="pilar-row"><div class="pilar-nome">Cultura</div><div class="pilar-barra-wrap"><div class="pilar-barra-fill" style="width:${pC}%;background:${cor(pC)}"></div></div><div class="pilar-pct" style="color:${cor(pC)}">${pC}%</div></div>
+    <div class="pilar-row"><div class="pilar-nome">Comunicação</div><div class="pilar-barra-wrap"><div class="pilar-barra-fill" style="width:${pCo}%;background:${cor(pCo)}"></div></div><div class="pilar-pct" style="color:${cor(pCo)}">${pCo}%</div></div>
+    <div class="diag-label">O que esse resultado revela</div>
+    ${rc(aL)}${rc(aC)}${rc(aCo)}
+    <div class="frase-box"><p>${frases[fi]}</p></div>
+    <div class="oferta">
+      <div class="of-badge">Próximo passo</div>
+      <div class="of-titulo">Diagnóstico D.O.N.O presencial</div>
+      <div class="of-sub">O teste mostrou onde estão os problemas. Em 2 horas, trabalhamos juntos para transformar esse diagnóstico em um plano de ação real — com prioridades claras para os próximos 90 dias.</div>
+      <div class="of-item">Análise profunda de <strong style="color:#c9a84c">${pilarFraco}</strong> — seu pilar mais crítico</div>
+      <div class="of-item">Mapeamento dos gargalos reais do seu negócio</div>
+      <div class="of-item">Plano de ação personalizado — não uma fórmula genérica</div>
+      <div class="of-item">2 horas presenciais com Maicon Lenon</div>
+      <div class="of-preco"><span class="p-de">R$ 1.000</span><span class="p-por">R$ 400</span><span class="p-avista">à vista · só hoje</span></div>
+      <a class="btn-cta" href="https://wa.me/5547991185029?text=Ol%C3%A1%20Maicon%2C%20fiz%20o%20diagn%C3%B3stico%20e%20quero%20saber%20mais%20sobre%20o%20D.O.N.O" target="_blank">Quero meu diagnóstico D.O.N.O</a>
+      <div class="of-nota">Vagas limitadas · Oferta exclusiva para participantes de hoje</div>
+    </div>`;
+
+  ir(Q.length+1);
+  document.getElementById('prog').style.width='100%';
+  document.getElementById('bnum').textContent=Q.length+' / '+Q.length;
+}
+
+buildQ();
+</script>
+</body>
+</html>
